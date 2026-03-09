@@ -1,0 +1,6 @@
+{
+    "feature_name": "my_feature",
+    "use_getx": true,
+    "use_bloc": true,
+    "create_tests": false
+}
