@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:my_drivly/core/config/color/app_colors.dart';
 
-import '../../../config/color/app_colors.dart';
 import '../../../config/theme/style.dart';
 
 class CustomButton extends StatelessWidget {

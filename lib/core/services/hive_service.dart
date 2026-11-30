@@ -133,8 +133,40 @@ class HiveService {
   // CLEAR SINGLE BOX
   // ----------------------------------------------------------
   Future<void> clearBox(String boxName) async {
-    final box = await _openBox(boxName);
+    final box = await _openBox<String>(boxName);
     await box.clear();
+  }
+
+  // ----------------------------------------------------------
+  // OPEN STRING BOX (JSON document store)
+  // ----------------------------------------------------------
+  Future<Box<String>> openStringBox(String boxName) async {
+    return _openBox<String>(boxName);
+  }
+
+  // ----------------------------------------------------------
+  // WATCH BOX CHANGES
+  // ----------------------------------------------------------
+  Future<Stream<BoxEvent>> watchBox(String boxName) async {
+    final box = await _openBox<String>(boxName);
+    return box.watch();
+  }
+
+  // ----------------------------------------------------------
+  // ALL ENTRIES (key -> value)
+  // ----------------------------------------------------------
+  Future<List<MapEntry<String, String>>> stringEntries(
+    String boxName,
+  ) async {
+    final box = await _openBox<String>(boxName);
+    final entries = <MapEntry<String, String>>[];
+    for (final key in box.keys) {
+      final value = box.get(key);
+      if (value != null) {
+        entries.add(MapEntry(key.toString(), value));
+      }
+    }
+    return entries;
   }
 
   // ----------------------------------------------------------

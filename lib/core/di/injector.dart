@@ -34,8 +34,6 @@ Future<void> initDependencies() async {
 
   ///don't remove this comment
   //[FEATURE_INJECTORS]
-  await TestInjector.init(); // registers Test feature
-
   await SplashInjector.init(); // registers Splash feature
 
   await HomeInjector.init(); // registers Home feature
